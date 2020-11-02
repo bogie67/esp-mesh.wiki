@@ -123,23 +123,24 @@ Esistono due tipi di pacchetti pubblicitari Bluetooth:
 
 - Advertising Data: memorizzano i dati personalizzati di un prodotto specifico
      - La lunghezza massima è 31 byte.
-     - Il formato dei dati deve soddisfare i requisiti della "Specifica Bluetooth <https://www.libelium.com/forum/libelium_files/bt4_core_spec_adv_data_reference.pdf>"_.
+     - Il formato dei dati deve soddisfare i requisiti della `Bluetooth Specification <https://www.libelium.com/forum/libelium_files/bt4_core_spec_adv_data_reference.pdf>`_.
 - Scan Response: memorizzano delle informazioni sulla configurazione di rete
      - Il nome del dispositivo utilizza 10 byte.
      - Le informazioni sul produttore utilizzano 14 byte. Vedere i dettagli nella tabella sottostante.
 
-========== ======== ====================
-Field      Length   Description
-========== ======== ====================
-company id 2 bytes  L'unico ID assegnato alle aziende membri del `SIG  <https://www.bluetooth.com/specifications/assigned-numbers/company-identifiers>`_ da Bluetooth SIG
-OUI        2 bytes  L'ID Mconfig Blufi utilizzato per filtrare i pacchetti di trasmissione. Ha la forma di 0x4d, 0x44, 0x46, ovvero "MDF"
-version    2 bits   La versione corrente
-whitelist  1 bit    Flag per abilitare il filtro whitelist
-security   1 bit    Flag per verificare la validità del dispositivo inserito nella whitelist
-reserved   4 bits   Riservato per future estensioni
-sta mac    6 bytes  MAC address del dispositivo (station)
-tid        2 bytes  Tipo di dispositivo
-========== ======== ====================
+=========== ========== ====================
+Campo       Lunghezza   Descrizione
+=========== ========== ====================
+company id  2 bytes    L'unico ID assegnato alle aziende membri del `SIG  <https://www.bluetooth.com/specifications/assigned-numbers/company-identifiers>`_ da Bluetooth SIG
+OUI         2 bytes    L'ID Mconfig Blufi utilizzato per filtrare i pacchetti di trasmissione. Ha la forma di 0x4d, 0x44, 0x46, ovvero "MDF"
+version     2 bits     La versione corrente
+whitelist   1 bit      Flag per abilitare il filtro whitelist
+security    1 bit      Flag per verificare la validità del dispositivo inserito nella whitelist
+reserved    4 bits     Riservato per future estensioni
+sta mac     6 bytes    MAC address del dispositivo (station)
+tid         2 bytes    Tipo di dispositivo
+=========== ========== ====================
+
 
 Scambio di chiavi
 ^^^^^^^^^^^^
@@ -162,96 +163,104 @@ Il pacchetto di dati è codificato in un formato TLV (Type-length-value o Tag-le
 +==============+========================================+===============+==========================================================================================+
 |                                                                  Router Configuration                                                                            |
 +--------------+----------------------------------------+---------------+------------------------------------------------------------------------------------------+
-| 1            | BLUFI_DATA_ROUTER_SSID                 | 32            | SSID del router
-                                                                       |
+| 1            | BLUFI_DATA_ROUTER_SSID                 | 32            | SSID del router                                                                          |
 +--------------+----------------------------------------+---------------+------------------------------------------------------------------------------------------+
-| 2            | BLUFI_DATA_ROUTER_PASSWORD             | 64            | Password del router                                                                          |
+| 2            | BLUFI_DATA_ROUTER_PASSWORD             | 64            | Password del router                                                                      |
 +--------------+----------------------------------------+---------------+------------------------------------------------------------------------------------------+
-| 3            | BLUFI_DATA_ROUTER_BSSID                | 6             | BSSID è uguale all'indirizzo MAC del router. Questo campo deve essere configurato se maggiore di   |
-|              |                                        |               | un router condivide lo stesso SSID. Puoi evitare di utilizzare i BSSID impostando un SSID univoco  |
-|              |                                        |               | per ogni router. Questo campo deve essere configurato anche se il router è nascosto              |
+| 3            | BLUFI_DATA_ROUTER_BSSID                | 6             | BSSID è uguale all'indirizzo MAC del router. Questo campo deve essere configurato se     |
+|              |                                        |               | maggiore di un router condivide lo stesso SSID. Puoi evitare di utilizzare i BSSID       |
+|              |                                        |               | impostando un SSID univoco un router condivide lo stesso SSID. Puoi evitare di           |
+|              |                                        |               | utilizzare i BSSID impostando un SSID univoco per ogni router. Questo campo deve essere  |
+|              |                                        |               | anche se il router è nascosto                                                            |
 +--------------+----------------------------------------+---------------+------------------------------------------------------------------------------------------+
-| 4            | BLUFI_DATA_MESH_ID                     | 6             | ID rete mesh. I nodi che condividono lo stesso ID MESH possono comunicare tra loro         |
+| 4            | BLUFI_DATA_MESH_ID                     | 6             | ID rete mesh. I nodi che condividono lo stesso ID MESH possono comunicare tra loro       |
 +--------------+----------------------------------------+---------------+------------------------------------------------------------------------------------------+
-| 5            | BLUFI_DATA_MESH_PASSWORD               | 64            | Password per la comunicazione sicura tra i dispositivi in una rete MESH
-                      |
+| 5            | BLUFI_DATA_MESH_PASSWORD               | 64            | Password per la comunicazione sicura tra i dispositivi in una rete MESH                  |
 +--------------+----------------------------------------+---------------+------------------------------------------------------------------------------------------+
-| 6            | BLUFI_DATA_MESH_TYPE                   | 1             | Sono supportati solo i tipi di dispositivo MESH_IDLE, MESH_ROOT e MESH_NODE.                     |
-|              |                                        |               | MESH_ROOT e MESH_NODE vengono utilizzati solo per soluzioni senza router                           |
+| 6            | BLUFI_DATA_MESH_TYPE                   | 1             | Sono supportati solo i tipi di dispositivo MESH_IDLE, MESH_ROOT e MESH_NODE.             |
+|              |                                        |               | MESH_ROOT e MESH_NODE vengono utilizzati solo per soluzioni senza router                 |
 +--------------+----------------------------------------+---------------+------------------------------------------------------------------------------------------+
-|                                                                   Configurazione della rete mesh                                                                     |
+|                                                                   Configurazione della rete mesh                                                                 |
 +--------------+----------------------------------------+---------------+------------------------------------------------------------------------------------------+
-| 16           | BLUFI_DATA_VOTE_PERCENTAGE             | 1             | Soglia percentuale di voto al di sopra della quale il nodo diventa root                             |
+| 16           | BLUFI_DATA_VOTE_PERCENTAGE             | 1             | Soglia percentuale di voto al di sopra della quale il nodo diventa root                  |
 +--------------+----------------------------------------+---------------+------------------------------------------------------------------------------------------+
-| 17           | BLUFI_DATA_VOTE_MAX_COUNT              | 1             | Massimo numero di votazioni multiple che ogni dispositivo può avere per l'auto-riparazione di una rete MESH          |
+| 17           | BLUFI_DATA_VOTE_MAX_COUNT              | 1             | Massimo numero di votazioni multiple che ogni dispositivo può avere per                  |
+|              |                                        |               | l'auto-riparazione di una rete MESH                                                      |
 +--------------+----------------------------------------+---------------+------------------------------------------------------------------------------------------+
-| 18           | BLUFI_DATA_BACKOFF_RSSI                | 1             | Soglia RSSI al di sotto della quale le connessioni al nodo radice non sono consentite                  |
+| 18           | BLUFI_DATA_BACKOFF_RSSI                | 1             | Soglia RSSI al di sotto della quale le connessioni al nodo radice non sono consentite    |
 +--------------+----------------------------------------+---------------+------------------------------------------------------------------------------------------+
-| 19           | BLUFI_DATA_SCAN_MIN_COUNT              | 1             | Il numero minimo di volte in cui un dispositivo deve scansionare i frame beacon da altri dispositivi    |
-|              |                                        |               | prima che diventi un nodo radice                                                            |
+| 19           | BLUFI_DATA_SCAN_MIN_COUNT              | 1             | Il numero minimo di volte in cui un dispositivo deve scansionare i frame beacon da altri |
+|              |                                        |               | dispositivi prima che diventi un nodo radice                                             |
 +--------------+----------------------------------------+---------------+------------------------------------------------------------------------------------------+
-| 20           | BLUFI_DATA_SCAN_FAIL_COUNT             | 1             | Massimo numero di fallimenti (60 per impostazione predefinita) per un nodo padre per ripristinare la connessione alla rete MESH    |
-|              |                                        |               | prima che interrompa la connessione con i suoi nodi foglia                                      |
+| 20           | BLUFI_DATA_SCAN_FAIL_COUNT             | 1             | Massimo numero di fallimenti (60 per impostazione predefinita) per un nodo padre per     |
+|              |                                        |               | ripristinare la connessione alla rete MESH prima che interrompa la connessione con i suoi|
+|              |                                        |               | nodi                                                                                     |
 +--------------+----------------------------------------+---------------+------------------------------------------------------------------------------------------+
-| 21           | BLUFI_DATA_MONITOR_IE_COUNT            | 1             | Numero consentito di modifiche che un nodo padre può introdurre nel suo elemento informativo (IE), |
-|              |                                        |               | prima che i nodi foglia debbano aggiornare di conseguenza i propri IE                              |
+| 21           | BLUFI_DATA_MONITOR_IE_COUNT            | 1             | Numero consentito di modifiche che un nodo padre può introdurre nel suo elemento         |
+|              |                                        |               | informativo (IE), prima che i nodi foglia debbano aggiornare di conseguenza i propri IE  |
 +--------------+----------------------------------------+---------------+------------------------------------------------------------------------------------------+
-| 22           | BLUFI_DATA_ROOT_HEALING_MS             | 2             | Intervallo di tempo tra il momento in cui un nodo radice viene disconnesso dalla rete e il momento  |
-|              |                                        |               | in cui i dispositivi iniziano a scegliere un altro nodo radice                                             |
+| 22           | BLUFI_DATA_ROOT_HEALING_MS             | 2             | Intervallo di tempo tra il momento in cui un nodo radice viene disconnesso dalla rete e  |
+|              |                                        |               | il momento  in cui i dispositivi iniziano a scegliere un altro nodo radice               |
 +--------------+----------------------------------------+---------------+------------------------------------------------------------------------------------------+
-| 23           | BLUFI_DATA_ROOT_CONFLICTS_ENABLE       | 1             | Consente più di una radice in una rete                                                  |
+| 23           | BLUFI_DATA_ROOT_CONFLICTS_ENABLE       | 1             | Consente più di una radice in una rete                                                   |
 +--------------+----------------------------------------+---------------+------------------------------------------------------------------------------------------+
-| 24           | BLUFI_DATA_FIX_ROOT_ENABLE             | 1             | Consente a un dispositivo di essere impostato come nodo radice fisso e insostituibile                         |
+| 24           | BLUFI_DATA_FIX_ROOT_ENABLE             | 1             | Consente a un dispositivo di essere impostato come nodo radice fisso e insostituibile    |
 +--------------+----------------------------------------+---------------+------------------------------------------------------------------------------------------+
-| 25           | BLUFI_DATA_CAPACITY_NUM                | 2             | Capacità di rete, che definisce il numero massimo di dispositivi consentiti nella rete MESH             |
+| 25           | BLUFI_DATA_CAPACITY_NUM                | 2             | Capacità di rete, che definisce il numero massimo di dispositivi consentiti nella MESH   |
 +--------------+----------------------------------------+---------------+------------------------------------------------------------------------------------------+
-| 26           | BLUFI_DATA_MAX_LAYER                   | 1             | Numero massimo di livelli consentiti                                                             |
+| 26           | BLUFI_DATA_MAX_LAYER                   | 1             | Numero massimo di livelli consentiti                                                     |
 +--------------+----------------------------------------+---------------+------------------------------------------------------------------------------------------+
-| 27           | BLUFI_DATA_MAX_CONNECTION              | 1             | Numero massimo di connessioni softAP MESH                                                    |
+| 27           | BLUFI_DATA_MAX_CONNECTION              | 1             | Numero massimo di connessioni softAP MESH                                                |
 +--------------+----------------------------------------+---------------+------------------------------------------------------------------------------------------+
-| 28           | BLUFI_DATA_ASSOC_EXPIRE_MS             | 2             | Periodo di tempo dopo il quale un softAP MESH interrompe la sua associazione con i nodi foglia inattivi |
+| 28           | BLUFI_DATA_ASSOC_EXPIRE_MS             | 2             | Periodo di tempo dopo il quale un softAP MESH interrompe la sua associazione con i nodi  |
+|              |                                        |               | foglia inattivi                                                                          |
 +--------------+----------------------------------------+---------------+------------------------------------------------------------------------------------------+
-| 29           | BLUFI_DATA_BEACON_INTERVAL_MS          | 2             | Intervallo beacon mesh softAP                                                              |
+| 29           | BLUFI_DATA_BEACON_INTERVAL_MS          | 2             | Intervallo beacon mesh softAP                                                            |
 +--------------+----------------------------------------+---------------+------------------------------------------------------------------------------------------+
-| 30           | BLUFI_DATA_PASSIVE_SCAN_MS             | 2             | Durata della scansione passiva della stazione mesh                                                       |
+| 30           | BLUFI_DATA_PASSIVE_SCAN_MS             | 2             | Durata della scansione passiva della stazione mesh                                       |
 +--------------+----------------------------------------+---------------+------------------------------------------------------------------------------------------+
-| 31           | BLUFI_DATA_MONITOR_DURATION_MS         | 2             | Periodo (ms) per il monitoraggio dell'RSSI del genitore. Se il segnale rimane debole per tutto il periodo    |
-|              |                                        |               |, il nodo troverà un altro genitore che offre una connessione più stabile                |
+| 31           | BLUFI_DATA_MONITOR_DURATION_MS         | 2             | Periodo (ms) per il monitoraggio dell'RSSI del genitore. Se il segnale rimane debole per |
+|              |                                        |               | tutto il periodo, il nodo troverà un altro genitore che offre una connessione            |
+|              |                                        |               | più stabile                                                                              |
 +--------------+----------------------------------------+---------------+------------------------------------------------------------------------------------------+
-| 32           | BLUFI_DATA_CNX_RSSI                    | 1             | Soglia RSSI al di sopra della quale la connessione con un genitore è considerata forte             |
+| 32           | BLUFI_DATA_CNX_RSSI                    | 1             | Soglia RSSI al di sopra della quale la connessione con un genitore è considerata forte   |
 +--------------+----------------------------------------+---------------+------------------------------------------------------------------------------------------+
-| 33           | BLUFI_DATA_SELECT_RSSI                 | 1             | Soglia RSSI per la selezione del genitore. Il suo valore dovrebbe essere maggiore di SWITCH_RSSI        |
+| 33           | BLUFI_DATA_SELECT_RSSI                 | 1             | Soglia RSSI per la selezione del genitore. Il suo valore dovrebbe essere maggiore di     |
+|              |                                        |               | SWITCH_RSSI                                                                              |
 +--------------+----------------------------------------+---------------+------------------------------------------------------------------------------------------+
-| 34           | BLUFI_DATA_SWITCH_RSSI                 | 1             | Soglia RSSI al di sotto della quale un nodo seleziona un genitore con un RSSI migliore                      |
+| 34           | BLUFI_DATA_SWITCH_RSSI                 | 1             | Soglia RSSI al di sotto della quale un nodo seleziona un genitore con un RSSI migliore   |
 +--------------+----------------------------------------+---------------+------------------------------------------------------------------------------------------+
-| 35           | BLUFI_DATA_XON_QSIZE                   | 1             | Numero di code di buffer MESH                                                             |
+| 35           | BLUFI_DATA_XON_QSIZE                   | 1             | Numero di code di buffer MESH                                                            |
 +--------------+----------------------------------------+---------------+------------------------------------------------------------------------------------------+
-| 36           | BLUFI_DATA_RETRANSMIT_ENABL            | 1             | Consentire a un nodo di origine di ritrasmettere i dati al nodo da cui non è riuscito a ricevere ACK  |
+| 36           | BLUFI_DATA_RETRANSMIT_ENABL            | 1             | Consentire a un nodo di origine di ritrasmettere i dati al nodo da cui non è riuscito a  |
+|              |                                        |               | ricevere ACK                                                                             |
 +--------------+----------------------------------------+---------------+------------------------------------------------------------------------------------------+
-| 37           | BLUFI_DATA_DROP_ENABLE                 | 1             | Se una radice viene modificata, abilitare la nuova radice per eliminare il pacchetto precedente                    |
+| 37           | BLUFI_DATA_DROP_ENABLE                 | 1             | Se una radice viene modificata, abilitare la nuova radice per eliminare il pacchetto     |
+|              |                                        |               | precedente                                                                               |
 +--------------+----------------------------------------+---------------+------------------------------------------------------------------------------------------+
-|                                                                    Configurazione whitelist                                                                       |
+|                                                                    Configurazione whitelist                                                                      |
 +--------------+----------------------------------------+---------------+------------------------------------------------------------------------------------------+
-| 64           | BLUFI_DATA_WHITELIST                   | 6 * N         | Indirizzo del dispositivo                                                                           |
+| 64           | BLUFI_DATA_WHITELIST                   | 6 * N         | Indirizzo del dispositivo                                                                |
 +              +                                        +---------------+------------------------------------------------------------------------------------------+
-|              |                                        | 32 * N        | Verifica la validità della chiave pubblica per evitare attacchi da dispositivi mascherati            |
+|              |                                        | 32 * N        | Verifica la validità della chiave pubblica per evitare attacchi da dispositivi mascherati|
 +--------------+----------------------------------------+---------------+------------------------------------------------------------------------------------------+
+
 
 Verifica della configurazione di rete
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 Quando un dispositivo riceve le informazioni sulla configurazione di rete dall'AP, si connette all'AP per verificare se le informazioni sono corrette. Quindi un dispositivo restituisce lo stato della connessione e il risultato della verifica all'App, nel seguente formato:
 
-====== ============================ ================ ====
-Tipo Definizione Descrizione
-====== ============================ ================ ====
-0 ESP_BLUFI_STA_CONN_SUCCESS Connessione al router riuscita
-1 ESP_BLUFI_STA_CONN_FAIL Connessione al router non riuscita
-16 BLUFI_STA_PASSWORD_ERR Errore di configurazione della password
-17 BLUFI_STA_AP_FOUND_ERR Router non trovato
-18 BLUFI_STA_TOOMANY_ERR Il router ha raggiunto il numero massimo di connessioni
-19 BLUFI_STA_CONFIG_ERR Errore di configurazione dei parametri
-====== ============================ ================ ====
+====== ============================ ====================
+Tipo   Definizione                  Descrizione
+====== ============================ ====================
+0      ESP_BLUFI_STA_CONN_SUCCESS   Connessione al router riuscita
+1      ESP_BLUFI_STA_CONN_FAIL      Connessione al router non riuscita
+16     BLUFI_STA_PASSWORD_ERR       Errore di configurazione della password
+17     BLUFI_STA_AP_FOUND_ERR       Router non trovato
+18     BLUFI_STA_TOOMANY_ERR        Il router ha raggiunto il numero massimo di connessioni
+19     BLUFI_STA_CONFIG_ERR         Errore di configurazione dei parametri
+====== ============================ ====================
 
 .. ---------------------- Mconfig-Chain --------------------------
 
@@ -260,18 +269,18 @@ Tipo Definizione Descrizione
 Mconfig-Chain
 --------------
 
-Mconfig-Chain is a network configuration protocol for devices based on `ESP-NOW <https://docs.espressif.com/projects/esp-idf/zh_CN/stable/api-reference/wifi/esp_now.html?highlight=espnow>`_, a connectionless Wi-Fi communication protocol defined by Espressif.
+Mconfig-Chain è un protocollo di configurazione di rete per dispositivi basati su `ESP-NOW <https://docs.espressif.com/projects/esp-idf/zh_CN/stable/api-reference/wifi/esp_now.html?highlight=espnow>`_, un protocollo di comunicazione Wi-Fi senza connessione definito da Espressif.
 
-Currently, there are three methods to configure a Wi-Fi network: BLE, sniffer, and softAP, all of which are designed for network configuration of a single device. For this reason, these methods are not applicable for an ESP-WIFI-MESH network, which usually involves network configuration of multiple devices.
+Attualmente, ci sono tre metodi per configurare una rete Wi-Fi: BLE, sniffer e softAP, tutti progettati per la configurazione di rete di un singolo dispositivo. Per questo motivo, questi metodi non sono applicabili a una rete ESP-WIFI-MESH, che di solito prevede la configurazione di rete di più dispositivi.
 
-Mconfig-Chain is specifically designed for ESP-WIFI-MESH network configuration. It features a chained, transferable configuration process, which means that each device connected to the network can implement network configuration for other devices. Mconfig-Chain turns configuratoin process of a wide-range network into a simple and efficient process.
+Mconfig-Chain è progettato specificamente per la configurazione di rete ESP-WIFI-MESH. Presenta un processo di configurazione concatenato e trasferibile, il che significa che ogni dispositivo connesso alla rete può implementare la configurazione di rete per altri dispositivi. Mconfig-Chain trasforma il processo di configurazione di una rete ad ampio raggio in un processo semplice ed efficiente.
 
-Mconfig-Chain splits devices into two types:
+Mconfig-Chain divide i dispositivi in due tipi:
 
-- **Master**: a device that initiates a connection
-- **Slave**: a device that accepts a connection request
+- **Master**: un dispositivo che avvia una connessione
+- **Slave**: un dispositivo che accetta una richiesta di connessione
 
-The network configuration process consists of three phases: Device Discovery, Key Exchange, and Data Communication.
+Il processo di configurazione della rete si compone di tre fasi: rilevamento del dispositivo, scambio di chiavi e comunicazione dei dati.
 
 .. figure:: https://raw.githubusercontent.com/espressif/esp-mdf/master/docs/_static/Mconfig/Mconfig_chain_en.jpg
     :align: center
@@ -282,9 +291,8 @@ The network configuration process consists of three phases: Device Discovery, Ke
 Device Discovery
 ^^^^^^^^^^^^^^^^
 
-1. A master adds an identification of chained network configuration to Vendor IE of Wi-Fi beacon frames and awaits the request from a slave for network configuration.
-    - An examples of Vendor IE identification is shown below:
-
+1. Un master aggiunge un'identificazione della configurazione di rete concatenata al fornitore IE di frame beacon Wi-Fi e attende la richiesta da uno slave per la configurazione di rete.
+     - Di seguito è riportato un esempio di identificazione del fornitore IE:
 =========== ================
 Type        Data
 =========== ================
@@ -295,23 +303,22 @@ Type        0X0F
 =========== ================
 
 
-   - A master sets a window period, during which only the request from a slave can be accepted.
-   - The identification of chained network configuration is sent through Wi-Fi beacon frames. So if a device has STA mode only, then it cannot become a master.
+    - Un master imposta un periodo di finestra, durante il quale può essere accettata solo la richiesta di uno slave.
+    - L'identificazione della configurazione di rete concatenata viene inviata tramite frame beacon Wi-Fi. Quindi, se un dispositivo ha solo la modalità STA, non può diventare un master.
 
-2. A slave enables a Wi-Fi sniffer in order to find the identification of chained network configuration. A sniffer keeps switching channels, sniffing Wi-Fi advertising packets. As soon as the sniffer finds masters, it stops switching channels and sends the request for network configuration to the master with the strongest signal.
-    - Slaves need to switch channels when they sniffer Wi-Fi adverting packets, but the ESP-WIFI-MESH function of network self-forming does not allow channel switching. Whenever a slave switches to another channel, the function automatically switches back to its original channel. Therefore, before using slave sniffer, the function of network self-forming in ESP-WIFI-MESH should be disabled.
+2. Uno slave abilita uno sniffer Wi-Fi per trovare l'identificazione della configurazione di rete concatenata. Uno sniffer continua a cambiare canale, ad annusare i pacchetti pubblicitari Wi-Fi. Non appena lo sniffer trova i master, interrompe il cambio di canale e invia la richiesta di configurazione di rete al master con il segnale più forte.
+    - Gli slave devono cambiare canale quando intercettano pacchetti di annunci Wi-Fi, ma la funzione ESP-WIFI-MESH della rete che si forma automaticamente non consente il cambio di canale. Ogni volta che uno slave passa a un altro canale, la funzione torna automaticamente al canale originale. Pertanto, prima di utilizzare lo sniffer slave, la funzione di auto-formazione della rete in ESP-WIFI-MESH dovrebbe essere disabilitata.
 
-Key Exchange
+Scambio di chiavi
 ^^^^^^^^^^^^
 
-1. A master receives the request for network configuration from a slave and checks if a slave is in the whitelist. In order to verify the device’s ID, the ID authentication needs to be enabled. It requires implementing MD5 algorithms for the received public RSA key, and checking its validity against the whitelist.
-2. A master removes Vendor IE identification of chained network configuration from the Wi-Fi beacon frame.
-3. A master randomly generates 128-bit data as the key to communicate with a slave, encrypts it with the received public RSA key, and then sends the encrypted key to the slave through ESP-NOW.
-4. The slave receives the encrypted key from the master and decrypts it using the private RSA key to acquire the communication key with the master.
+1. Un master riceve la richiesta di configurazione di rete da uno slave e controlla se uno slave è nella whitelist. Per verificare l'ID del dispositivo, è necessario abilitare l'autenticazione dell'ID. Richiede l'implementazione di algoritmi MD5 per la chiave pubblica RSA ricevuta e il controllo della sua validità rispetto alla whitelist.
+2. Un master rimuove l'identificazione IE del fornitore della configurazione di rete concatenata dal frame del beacon Wi-Fi.
+3. Un master genera casualmente dati a 128 bit come chiave per comunicare con uno slave, li crittografa con la chiave pubblica RSA ricevuta, quindi invia la chiave crittografata allo slave tramite ESP-NOW.
+4. Lo slave riceve la chiave crittografata dal master e la decrittografa utilizzando la chiave RSA privata per acquisire la chiave di comunicazione con il master.
 
-Data Communication
-^^^^^^^^^^^^^^^^^^
-
+Comunicazione dei dati
+^^^^^^^^^^^^^^^^^^^^^^
 1. The master encrypts the network configuration information as well as the whitelist using the AES key and sends it to the slave through ESP-NOW.
 2. The slave uses its AES key to decrypt the received data and completes network configuration. Then it stop functioning as a slave and becomes a master.
 
