@@ -121,42 +121,41 @@ I dispositivi inviano periodicamente pacchetti pubblicitari Bluetooth tramite BL
 
 Esistono due tipi di pacchetti pubblicitari Bluetooth:
 
-- Dati pubblicitari: memorizzazione dei dati personalizzati di un prodotto specifico
+- Advertising Data: memorizzano i dati personalizzati di un prodotto specifico
      - La lunghezza massima è 31 byte.
      - Il formato dei dati deve soddisfare i requisiti della "Specifica Bluetooth <https://www.libelium.com/forum/libelium_files/bt4_core_spec_adv_data_reference.pdf>"_.
-- Risposta scansione: memorizzazione delle informazioni sulla configurazione di rete
+- Scan Response: memorizzano delle informazioni sulla configurazione di rete
      - Il nome del dispositivo utilizza 10 byte.
      - Le informazioni sul produttore utilizzano 14 byte. Vedere i dettagli nella tabella sottostante.
 
 ========== ======== ====================
 Field      Length   Description
 ========== ======== ====================
-company id 2 bytes  The only ID assigned to `SIG member companies <https://www.bluetooth.com/specifications/assigned-numbers/company-identifiers>`_ by Bluetooth SIG
-OUI        2 bytes  The Mconfig Blufi ID that is used to filter broadcast packets. It takes the form of 0x4d, 0x44, 0x46, i.e. "MDF"
-version    2 bits   The current version
-whitelist  1 bit    Flag to enable whitelist filter
-security   1 bit    Flag to verify the validity of whitelisted deviced
-reserved   4 bits   Reserved for future extension
-sta mac    6 bytes  MAC address of the device (station)
-tid        2 bytes  Device type
+company id 2 bytes  L'unico ID assegnato alle aziende membri del `SIG  <https://www.bluetooth.com/specifications/assigned-numbers/company-identifiers>`_ da Bluetooth SIG
+OUI        2 bytes  L'ID Mconfig Blufi utilizzato per filtrare i pacchetti di trasmissione. Ha la forma di 0x4d, 0x44, 0x46, ovvero "MDF"
+version    2 bits   La versione corrente
+whitelist  1 bit    Flag per abilitare il filtro whitelist
+security   1 bit    Flag per verificare la validità del dispositivo inserito nella whitelist
+reserved   4 bits   Riservato per future estensioni
+sta mac    6 bytes  MAC address del dispositivo (station)
+tid        2 bytes  Tipo di dispositivo
 ========== ======== ====================
 
-
-Key Exchange
+Scambio di chiavi
 ^^^^^^^^^^^^
 
-1. App connects and sends the request for network configuration through BLE to Device *A*, which exhibits the strongest signal.
-2. Device *A* receives the request and returns its public RSA key to App.
-3. App verifies the validity of the public RSA key.
-4. App randomly generates a 128-bit key and encrypts it with the public RSA key. Later this encrypted key is sent to Device *A*.
-5. Device *A* decrypts the received data with its private RSA key to obtain the 128-bit key, which is then encrypted with AES to secure data transmission between App and Device *A*.
+1. L'app si connette e invia la richiesta di configurazione di rete tramite BLE al dispositivo *A*, che mostra il segnale più forte.
+2. Il dispositivo *A* riceve la richiesta e restituisce la sua chiave RSA pubblica all'app.
+3. L'app verifica la validità della chiave pubblica RSA.
+4. L'app genera in modo casuale una chiave a 128 bit e la crittografa con la chiave pubblica RSA. Successivamente questa chiave crittografata viene inviata al dispositivo *A*.
+5. Il dispositivo *A * decrittografa i dati ricevuti con la sua chiave RSA privata per ottenere la chiave a 128 bit, che viene quindi crittografata con AES per proteggere la trasmissione dei dati tra l'app e il dispositivo * A*.
 
-Data Communication
+Comunicazione dei dati
 ^^^^^^^^^^^^^^^^^^
 
-App places the network configuration information and the whitelist into a data packet, and then transfers it as BluFi custom data.
+L'app inserisce le informazioni sulla configurazione di rete e la whitelist in un pacchetto di dati, quindi le trasferisce come dati personalizzati BluFi.
 
-The data packet is encoded in a TLV (Type-length-value or Tag-length-value) format, which is detailed below.
+Il pacchetto di dati è codificato in un formato TLV (Type-length-value o Tag-length-value), descritto in dettaglio di seguito.
 
 +--------------+----------------------------------------+---------------+------------------------------------------------------------------------------------------+
 | Type         | Definition                             | Length, bytes | Description                                                                              |
@@ -235,23 +234,21 @@ The data packet is encoded in a TLV (Type-length-value or Tag-length-value) form
 +              +                                        +---------------+------------------------------------------------------------------------------------------+
 |              |                                        | 32 * N        | Verify the validity of the public key to avoid attacks from disguised devices            |
 +--------------+----------------------------------------+---------------+------------------------------------------------------------------------------------------+
+Verifica della configurazione di rete
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-Verification of Network Configuration
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Quando un dispositivo riceve le informazioni sulla configurazione di rete dall'AP, si connette all'AP per verificare se le informazioni sono corrette. Quindi un dispositivo restituisce lo stato della connessione e il risultato della verifica all'App, nel seguente formato:
 
-When a device receives the network configuration information from AP, it connects to AP to verify if the information is correct. Then a device returns the connection status as well as the verification result to App, in the following format:
-
-====== ============================ ====================
-Type   Definition                   Description
-====== ============================ ====================
-0      ESP_BLUFI_STA_CONN_SUCCESS   Connecting to router successful
-1      ESP_BLUFI_STA_CONN_FAIL      Connecting to router failed
-16     BLUFI_STA_PASSWORD_ERR       Password configuration error
-17     BLUFI_STA_AP_FOUND_ERR       Router is not found
-18     BLUFI_STA_TOOMANY_ERR        Router reached max number of connections
-19     BLUFI_STA_CONFIG_ERR         Parameter configuration error
-====== ============================ ====================
-
+====== ============================ ================ ====
+Tipo Definizione Descrizione
+====== ============================ ================ ====
+0 ESP_BLUFI_STA_CONN_SUCCESS Connessione al router riuscita
+1 ESP_BLUFI_STA_CONN_FAIL Connessione al router non riuscita
+16 BLUFI_STA_PASSWORD_ERR Errore di configurazione della password
+17 BLUFI_STA_AP_FOUND_ERR Router non trovato
+18 BLUFI_STA_TOOMANY_ERR Il router ha raggiunto il numero massimo di connessioni
+19 BLUFI_STA_CONFIG_ERR Errore di configurazione dei parametri
+====== ============================ ================ ====
 .. ---------------------- Mconfig-Chain --------------------------
 
 .. _Mconfig-Chain:
