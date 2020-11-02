@@ -157,37 +157,85 @@ L'app inserisce le informazioni sulla configurazione di rete e la whitelist in u
 
 Il pacchetto di dati è codificato in un formato TLV (Type-length-value o Tag-length-value), descritto in dettaglio di seguito.
 
-+ -------------- + ---------------------------------- ------ + --------------- + --------------------------- -------------------------------------------------- ------------- +
-| Tipo | Definizione | Lunghezza, byte | Descrizione |
-+ ============== + ================================== ====== + =============== + =========================== ================================================== ============= +
-| Configurazione router |
-+ -------------- + ---------------------------------- ------ + --------------- + --------------------------- -------------------------------------------------- ------------- +
-| 1 | BLUFI_DATA_ROUTER_SSID | 32 | SSID del router |
-+ -------------- + ---------------------------------- ------ + --------------- + --------------------------- -------------------------------------------------- ------------- +
-| 2 | BLUFI_DATA_ROUTER_PASSWORD | 64 | Password del router |
-+ -------------- + ---------------------------------- ------ + --------------- + --------------------------- -------------------------------------------------- ------------- +
-| 3 | BLUFI_DATA_ROUTER_BSSID | 6 | BSSID è uguale all'indirizzo MAC del router. Questo campo deve essere configurato se più di |
-| | | | un router condivide lo stesso SSID. È possibile evitare di utilizzare BSSID impostando un SSID univoco |
-| | | | per ogni router. Questo campo deve essere configurato anche se il router è nascosto |
-+ -------------- + ---------------------------------- ------ + --------------- + --------------------------- -------------------------------------------------- ------------- +
-| 4 | BLUFI_DATA_MESH_ID | 6 | ID rete mesh. I nodi che condividono lo stesso ID MESH possono comunicare tra loro |
-+ -------------- + ---------------------------------- ------ + --------------- + --------------------------- -------------------------------------------------- ------------- +
-| 5 | BLUFI_DATA_MESH_PASSWORD | 64 | Password per la comunicazione sicura tra i dispositivi in ​​una rete MESH |
-+ -------------- + ---------------------------------- ------ + --------------- + --------------------------- -------------------------------------------------- ------------- +
-| 6 | BLUFI_DATA_MESH_TYPE | 1 | Sono supportati solo i tipi di dispositivo MESH_IDLE, MESH_ROOT e MESH_NODE. |
-| | | | MESH_ROOT e MESH_NODE vengono utilizzati solo per soluzioni senza router |
-+ -------------- + ---------------------------------- ------ + --------------- + --------------------------- -------------------------------------------------- ------------- +
-| Configurazione della rete mesh |
-+ -------------- + ---------------------------------- ------ + --------------- + --------------------------- -------------------------------------------------- ------------- +
-| 16 | BLUFI_DATA_VOTE_PERCENTAGE | 1 | Soglia percentuale di voto al di sopra della quale il nodo diventa root |
-+ -------------- + ---------------------------------- ------ + --------------- + --------------------------- -------------------------------------------------- ------------- +
-| 17 | BLUFI_DATA_VOTE_MAX_COUNT | 1 | Numero massimo di votazioni multiple che ogni dispositivo può avere per l'auto-riparazione di una rete MESH |
-+ -------------- + ---------------------------------- ------ + --------------- + --------------------------- -------------------------------------------------- ------------- +
-| 18 | BLUFI_DATA_BACKOFF_RSSI | 1 | Soglia RSSI al di sotto della quale le connessioni al nodo radice non sono consentite |
-+ -------------- + ---------------------------------- ------ + --------------- + --------------------------- -------------------------------------------------- ------------- +
-| 19 | BLUFI_DATA_SCAN_MIN_COUNT | 1 | Il numero minimo di volte in cui un dispositivo deve scansionare i frame beacon da altri dispositivi |
-| | | | prima che diventi un nodo radice |
-+ -------------- + ----------------------------------
++--------------+----------------------------------------+---------------+------------------------------------------------------------------------------------------+
+| Type         | Definition                             | Length, bytes | Description                                                                              |
++==============+========================================+===============+==========================================================================================+
+|                                                                  Router Configuration                                                                            |
++--------------+----------------------------------------+---------------+------------------------------------------------------------------------------------------+
+| 1            | BLUFI_DATA_ROUTER_SSID                 | 32            | SSID del router
+                                                                       |
++--------------+----------------------------------------+---------------+------------------------------------------------------------------------------------------+
+| 2            | BLUFI_DATA_ROUTER_PASSWORD             | 64            | Password del router                                                                          |
++--------------+----------------------------------------+---------------+------------------------------------------------------------------------------------------+
+| 3            | BLUFI_DATA_ROUTER_BSSID                | 6             | BSSID è uguale all'indirizzo MAC del router. Questo campo deve essere configurato se maggiore di   |
+|              |                                        |               | un router condivide lo stesso SSID. Puoi evitare di utilizzare i BSSID impostando un SSID univoco  |
+|              |                                        |               | per ogni router. Questo campo deve essere configurato anche se il router è nascosto              |
++--------------+----------------------------------------+---------------+------------------------------------------------------------------------------------------+
+| 4            | BLUFI_DATA_MESH_ID                     | 6             | ID rete mesh. I nodi che condividono lo stesso ID MESH possono comunicare tra loro         |
++--------------+----------------------------------------+---------------+------------------------------------------------------------------------------------------+
+| 5            | BLUFI_DATA_MESH_PASSWORD               | 64            | Password per la comunicazione sicura tra i dispositivi in una rete MESH
+                      |
++--------------+----------------------------------------+---------------+------------------------------------------------------------------------------------------+
+| 6            | BLUFI_DATA_MESH_TYPE                   | 1             | Sono supportati solo i tipi di dispositivo MESH_IDLE, MESH_ROOT e MESH_NODE.                     |
+|              |                                        |               | MESH_ROOT e MESH_NODE vengono utilizzati solo per soluzioni senza router                           |
++--------------+----------------------------------------+---------------+------------------------------------------------------------------------------------------+
+|                                                                   Configurazione della rete mesh                                                                     |
++--------------+----------------------------------------+---------------+------------------------------------------------------------------------------------------+
+| 16           | BLUFI_DATA_VOTE_PERCENTAGE             | 1             | Soglia percentuale di voto al di sopra della quale il nodo diventa root                             |
++--------------+----------------------------------------+---------------+------------------------------------------------------------------------------------------+
+| 17           | BLUFI_DATA_VOTE_MAX_COUNT              | 1             | Massimo numero di votazioni multiple che ogni dispositivo può avere per l'auto-riparazione di una rete MESH          |
++--------------+----------------------------------------+---------------+------------------------------------------------------------------------------------------+
+| 18           | BLUFI_DATA_BACKOFF_RSSI                | 1             | Soglia RSSI al di sotto della quale le connessioni al nodo radice non sono consentite                  |
++--------------+----------------------------------------+---------------+------------------------------------------------------------------------------------------+
+| 19           | BLUFI_DATA_SCAN_MIN_COUNT              | 1             | Il numero minimo di volte in cui un dispositivo deve scansionare i frame beacon da altri dispositivi    |
+|              |                                        |               | prima che diventi un nodo radice                                                            |
++--------------+----------------------------------------+---------------+------------------------------------------------------------------------------------------+
+| 20           | BLUFI_DATA_SCAN_FAIL_COUNT             | 1             | Massimo numero di fallimenti (60 per impostazione predefinita) per un nodo padre per ripristinare la connessione alla rete MESH    |
+|              |                                        |               | prima che interrompa la connessione con i suoi nodi foglia                                      |
++--------------+----------------------------------------+---------------+------------------------------------------------------------------------------------------+
+| 21           | BLUFI_DATA_MONITOR_IE_COUNT            | 1             | Numero consentito di modifiche che un nodo padre può introdurre nel suo elemento informativo (IE), |
+|              |                                        |               | prima che i nodi foglia debbano aggiornare di conseguenza i propri IE                              |
++--------------+----------------------------------------+---------------+------------------------------------------------------------------------------------------+
+| 22           | BLUFI_DATA_ROOT_HEALING_MS             | 2             | Intervallo di tempo tra il momento in cui un nodo radice viene disconnesso dalla rete e il momento  |
+|              |                                        |               | in cui i dispositivi iniziano a scegliere un altro nodo radice                                             |
++--------------+----------------------------------------+---------------+------------------------------------------------------------------------------------------+
+| 23           | BLUFI_DATA_ROOT_CONFLICTS_ENABLE       | 1             | Consente più di una radice in una rete                                                  |
++--------------+----------------------------------------+---------------+------------------------------------------------------------------------------------------+
+| 24           | BLUFI_DATA_FIX_ROOT_ENABLE             | 1             | Consente a un dispositivo di essere impostato come nodo radice fisso e insostituibile                         |
++--------------+----------------------------------------+---------------+------------------------------------------------------------------------------------------+
+| 25           | BLUFI_DATA_CAPACITY_NUM                | 2             | Capacità di rete, che definisce il numero massimo di dispositivi consentiti nella rete MESH             |
++--------------+----------------------------------------+---------------+------------------------------------------------------------------------------------------+
+| 26           | BLUFI_DATA_MAX_LAYER                   | 1             | Numero massimo di livelli consentiti                                                             |
++--------------+----------------------------------------+---------------+------------------------------------------------------------------------------------------+
+| 27           | BLUFI_DATA_MAX_CONNECTION              | 1             | Numero massimo di connessioni softAP MESH                                                    |
++--------------+----------------------------------------+---------------+------------------------------------------------------------------------------------------+
+| 28           | BLUFI_DATA_ASSOC_EXPIRE_MS             | 2             | Periodo di tempo dopo il quale un softAP MESH interrompe la sua associazione con i nodi foglia inattivi |
++--------------+----------------------------------------+---------------+------------------------------------------------------------------------------------------+
+| 29           | BLUFI_DATA_BEACON_INTERVAL_MS          | 2             | Intervallo beacon mesh softAP                                                              |
++--------------+----------------------------------------+---------------+------------------------------------------------------------------------------------------+
+| 30           | BLUFI_DATA_PASSIVE_SCAN_MS             | 2             | Durata della scansione passiva della stazione mesh                                                       |
++--------------+----------------------------------------+---------------+------------------------------------------------------------------------------------------+
+| 31           | BLUFI_DATA_MONITOR_DURATION_MS         | 2             | Periodo (ms) per il monitoraggio dell'RSSI del genitore. Se il segnale rimane debole per tutto il periodo    |
+|              |                                        |               |, il nodo troverà un altro genitore che offre una connessione più stabile                |
++--------------+----------------------------------------+---------------+------------------------------------------------------------------------------------------+
+| 32           | BLUFI_DATA_CNX_RSSI                    | 1             | Soglia RSSI al di sopra della quale la connessione con un genitore è considerata forte             |
++--------------+----------------------------------------+---------------+------------------------------------------------------------------------------------------+
+| 33           | BLUFI_DATA_SELECT_RSSI                 | 1             | Soglia RSSI per la selezione del genitore. Il suo valore dovrebbe essere maggiore di SWITCH_RSSI        |
++--------------+----------------------------------------+---------------+------------------------------------------------------------------------------------------+
+| 34           | BLUFI_DATA_SWITCH_RSSI                 | 1             | Soglia RSSI al di sotto della quale un nodo seleziona un genitore con un RSSI migliore                      |
++--------------+----------------------------------------+---------------+------------------------------------------------------------------------------------------+
+| 35           | BLUFI_DATA_XON_QSIZE                   | 1             | Numero di code di buffer MESH                                                             |
++--------------+----------------------------------------+---------------+------------------------------------------------------------------------------------------+
+| 36           | BLUFI_DATA_RETRANSMIT_ENABL            | 1             | Consentire a un nodo di origine di ritrasmettere i dati al nodo da cui non è riuscito a ricevere ACK  |
++--------------+----------------------------------------+---------------+------------------------------------------------------------------------------------------+
+| 37           | BLUFI_DATA_DROP_ENABLE                 | 1             | Se una radice viene modificata, abilitare la nuova radice per eliminare il pacchetto precedente                    |
++--------------+----------------------------------------+---------------+------------------------------------------------------------------------------------------+
+|                                                                    Configurazione whitelist                                                                       |
++--------------+----------------------------------------+---------------+------------------------------------------------------------------------------------------+
+| 64           | BLUFI_DATA_WHITELIST                   | 6 * N         | Indirizzo del dispositivo                                                                           |
++              +                                        +---------------+------------------------------------------------------------------------------------------+
+|              |                                        | 32 * N        | Verifica la validità della chiave pubblica per evitare attacchi da dispositivi mascherati            |
++--------------+----------------------------------------+---------------+------------------------------------------------------------------------------------------+
 
 Verifica della configurazione di rete
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -204,6 +252,7 @@ Tipo Definizione Descrizione
 18 BLUFI_STA_TOOMANY_ERR Il router ha raggiunto il numero massimo di connessioni
 19 BLUFI_STA_CONFIG_ERR Errore di configurazione dei parametri
 ====== ============================ ================ ====
+
 .. ---------------------- Mconfig-Chain --------------------------
 
 .. _Mconfig-Chain:
