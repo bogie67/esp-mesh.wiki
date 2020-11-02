@@ -50,7 +50,7 @@ Di seguito è possibile trovare la descrizione dettagliata del processo riportat
      c. Formazione dei livelli rimanenti: i dispositivi *C* e *D* si connettono al dispositivo *B*, formando il terzo livello e così via. In questo caso, il dispositivo *B* funziona come un nodo padre intermedio per i suoi nodi foglia: dispositivi *C* e *D*.
 
 4. Add a new device
-    a. L'app ascolta i pacchetti pubblicitari Bluetooth in arrivo dai dispositivi aggiunti. Ad un certo punto viene visualizzato un messaggio che chiede all'utente se è necessario aggiungere dispositivi *E* e *F*. Se si sceglie di aggiungere il dispositivo *F*, l'app invia il comando al nodo radice per aggiungere il dispositivo *F*.
+     a. L'app ascolta i pacchetti pubblicitari Bluetooth in arrivo dai dispositivi aggiunti. Ad un certo punto viene visualizzato un messaggio che chiede all'utente se è necessario aggiungere dispositivi *E* e *F*. Se si sceglie di aggiungere il dispositivo *F*, l'app invia il comando al nodo radice per aggiungere il dispositivo *F*.
      b. Il dispositivo *A*, il nodo radice, riceve il comando e lo inoltra ad altri dispositivi nella rete ESP-WIFI-MESH. Quando i dispositivi *B*, *C* e *D* ricevono questo comando per aggiungere il dispositivo *F*, Mconfig-Chain viene attivato.
      c. Il dispositivo *F* invia una richiesta di configurazione di rete al dispositivo *C*, quello con il segnale più forte.
      d. Il dispositivo *C* invia le informazioni sulla configurazione di rete al dispositivo *F* tramite Wi-Fi.
@@ -85,48 +85,48 @@ Se desideri personalizzare la configurazione di rete, assicurati di:
 Mconfig-BluFi
 --------------
 
-Mconfig-BluFi is a network configuration protocol, that expands the features of BluFi - a Bluetooth network configuration protocol defined by Espressif. The additional features include advertizing packet definitions, RSA encryption, and ID authentication.
+Mconfig-BluFi è un protocollo di configurazione di rete, che espande le funzionalità di BluFi, un protocollo di configurazione di rete Bluetooth definito da Espressif. Le funzionalità aggiuntive includono la pubblicità delle definizioni dei pacchetti, la crittografia RSA e l'autenticazione dell'ID.
 
-Mconfig-BluFi is generally used by hardware, such as mobile phones, other devices supporting Bluetooth connection, and routers.
+Mconfig-BluFi viene generalmente utilizzato dall'hardware, come telefoni cellulari, altri dispositivi che supportano la connessione Bluetooth e router.
 
-The network configuration process consists of four phases:
+Il processo di configurazione della rete si compone di quattro fasi:
 
-- Device discovery
-- Key exchange
-- Data communication
-- Verification of network configuration
+- Rilevamento del dispositivo
+- Scambio di chiavi
+- Comunicazione dei dati
+- Verifica della configurazione di rete
 
 .. figure:: https://raw.githubusercontent.com/espressif/esp-mdf/master/docs/_static/Mconfig/Mconfig_blufi_en.jpg
     :align: center
     :alt: Mconfig_blufi
     :figclass: align-center
 
-.. note::
+.. Note::
+     Prima di utilizzare Mconfig-BluFi, lo stack del protocollo Bluetooth deve essere abilitato. Mconfig-BluFi richiede anche più risorse, quindi considera quanto segue:
 
-    Prior to using Mconfig-BluFi, the Bluetooth protocol stack must be enabled. Mconfig-BluFi also demands more resources, so please consider the following:
-
-    1. **Firmware size increase**: As the firmware size will increase about 500 KB, it is recommended to modify the flash partition table and ensure that the size of the partition for firmware exceeds 1 MB.
-    2. **Memory usage increase**: Extra 30 KB of the memory will be used. If you need to free this memory, please be aware that Bluetooth will only function as usual after reboot.
+     1. **Aumento della dimensione del firmware**: Poiché la dimensione del firmware aumenterà di circa 500 KB, si consiglia di modificare la tabella delle partizioni flash e assicurarsi che la dimensione della partizione per il firmware superi 1 MB.
+     2. **Aumento dell'utilizzo della memoria**: verranno utilizzati 30 KB aggiuntivi di memoria. Se è necessario liberare questa memoria, tenere presente che il Bluetooth funzionerà come al solito solo dopo il riavvio.
 
 
-Device discovery
+Rilevamento del dispositivo
 ^^^^^^^^^^^^^^^^
 
-Devices periodically send Bluetooth advertising packets through BLE, while App listens for the packets and screens the devices according to their signal strength. Then App generates a whitelist to avoid adding wrong devices to its network later. The process is shown below.
+I dispositivi inviano periodicamente pacchetti pubblicitari Bluetooth tramite BLE, mentre l'app ascolta i pacchetti e controlla i dispositivi in base alla potenza del segnale. Quindi l'app genera una whitelist per evitare di aggiungere dispositivi sbagliati alla sua rete in un secondo momento. Il processo è mostrato di seguito.
+
 
 .. figure:: https://raw.githubusercontent.com/espressif/esp-mdf/master/docs/_static/Mconfig/Mconfig_device_discovery_en.jpg
     :align: center
     :alt: Mconfig_device_discovery
     :figclass: align-center
 
-There are two types of Bluetooth advertising packets:
+Esistono due tipi di pacchetti pubblicitari Bluetooth:
 
-- Advertising Data: Storing the customized data of a specific product
-    - Maximum length is 31 bytes.
-    - The data format must meet the requirements of `Bluetooth Specification <https://www.libelium.com/forum/libelium_files/bt4_core_spec_adv_data_reference.pdf>`_.
-- Scan Response: Storing the information of network configuration
-    - Device name uses 10 bytes.
-    - Manufacturer information uses 14 bytes. See the details in the table below.
+- Dati pubblicitari: memorizzazione dei dati personalizzati di un prodotto specifico
+     - La lunghezza massima è 31 byte.
+     - Il formato dei dati deve soddisfare i requisiti della "Specifica Bluetooth <https://www.libelium.com/forum/libelium_files/bt4_core_spec_adv_data_reference.pdf>"_.
+- Risposta scansione: memorizzazione delle informazioni sulla configurazione di rete
+     - Il nome del dispositivo utilizza 10 byte.
+     - Le informazioni sul produttore utilizzano 14 byte. Vedere i dettagli nella tabella sottostante.
 
 ========== ======== ====================
 Field      Length   Description
