@@ -37,7 +37,7 @@ Di seguito è possibile trovare la descrizione dettagliata del processo riportat
     d. Il dispositivo *A* restituisce lo stato della configurazione di rete all'app e fa quanto segue:
         - Nel caso in cui le informazioni di configurazione siano corrette: Il dispositivo *A* richiede ad altri dispositivi di richiedere le informazioni di configurazione di rete tramite un frame beacon Wi-Fi.
         - Nel caso in cui le informazioni di configurazione non siano corrette: il dispositivo *A* restituisce possibili motivi di errore all'App e torna al suo stato al passaggio *a*.
-2. :ref:`Mconfig-Chain`: sIl master, un singolo dispositivo configurato, trasferisce le informazioni di configurazione della rete ai suoi slave tramite Wi-Fi. Gli schiavi nella whitelist diventano padroni secondari e trovano nuovi dispositivi per trasformarsi nei propri schiavi. Il processo si propaga a ondate finché tutti i dispositivi disponibili non sono stati coperti.
+2. :ref:`Mconfig-Chain`: Il master, un singolo dispositivo configurato, trasferisce le informazioni di configurazione della rete ai suoi slave tramite Wi-Fi. Gli slave nella whitelist diventano master secondari e trovano nuovi dispositivi per trasformarli nei propri slave. Il processo si propaga a ondate finché tutti i dispositivi disponibili non sono stati coperti.
      a. Il dispositivo *A*, in qualità di master, invia notifiche ai suoi slave: dispositivi *B* e *E*. Dopo aver ricevuto le notifiche, entrambi i dispositivi restituiscono richieste di informazioni sulla configurazione di rete.
      b. Il dispositivo *A* controlla i dispositivi richiedenti rispetto alla whitelist:
          - Se il dispositivo *B* è nell'elenco, riceverà le informazioni sulla configurazione di rete dal dispositivo *A*.
