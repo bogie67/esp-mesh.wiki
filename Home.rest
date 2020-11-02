@@ -1,24 +1,23 @@
 Mconfig
 =========
-:link_to_translation:`zh_CN:[中文]`
 
 Mconfig (Mesh Network Configuration) è una soluzione di configurazione di rete per ESP-WIFI-MESH, che invia le informazioni di configurazione di rete ai dispositivi ESP-WIFI-MESH in modo conveniente ed efficiente.
 
 Mconfig utilizza `ESP-Mesh App <https://github.com/EspressifApp/Esp32MeshForAndroid/raw/master/release/mesh.apk>`_ per la configurazione di rete. L'App utilizza algoritmi RSA per lo scambio di chiavi, 128-AES per la crittografia dei dati e CRC per la verifica e il monitoraggio degli errori di trasmissione.
 
-Terminology
+Terminologia
 -----------
 
-========================= ==========================================================
-Terminology               Description
-========================= ==========================================================
-Device                    Qualsiasi dispositivo connesso o collegabile a una rete ESP-WIFI-MESH.
-Whitelist                 Elenco dei dispositivi approvati per la verifica dei dispositivi aggiunti di recente durante il modo concatenato della configurazione di rete. È possibile creare una whitelist eseguendo la scansione dei codici QR dei dispositivi e approvando i dispositivi trovati tramite la scansione Bluetooth. Una whitelist include l'indirizzo MAC di ogni dispositivo e un hash MD5 (Message-Digest Algorithm 5) della relativa chiave pubblica.
-Informazioni di configurazione Le informazioni di configurazione relative a Router e ESP-WIFI-MESH.
-AES                       Advanced Encryption Standard, noto anche come Rijndael nel campo della crittografia, è uno standard di crittografia a blocchi adottato dal governo degli Stati Uniti ed è ora utilizzato in tutto il mondo.
-RSA                       Un algoritmo di crittografia asimmetrica ampiamente utilizzato nelle aree della crittografia a chiave pubblica e dell'e-commerce.
-CRC                       Cyclic Redundancy Check è una funzione hash che genera un breve codice di verifica di lunghezza fissa per qualsiasi pacchetto di dati di rete o file. Viene utilizzato principalmente per rilevare eventuali errori durante la trasmissione dei dati o dopo il salvataggio dei dati.
-========================= ==========================================================
+=============================== ==========================================================
+Terminologia                    Descrizione
+=============================== ==========================================================
+Device                          Qualsiasi dispositivo connesso o collegabile a una rete ESP-WIFI-MESH.
+Whitelist                       Elenco dei dispositivi approvati per la verifica dei dispositivi aggiunti di recente durante il modo concatenato della configurazione di rete. È possibile creare una whitelist eseguendo la scansione dei codici QR dei dispositivi e approvando i dispositivi trovati tramite la scansione Bluetooth. Una whitelist include l'indirizzo MAC di ogni dispositivo e un hash MD5 (Message-Digest Algorithm 5) della relativa chiave pubblica.
+Informazioni di configurazione  Le informazioni di configurazione relative a Router e ESP-WIFI-MESH.
+AES                             Advanced Encryption Standard, noto anche come Rijndael nel campo della crittografia, è uno standard di crittografia a blocchi adottato dal governo degli Stati Uniti ed è ora utilizzato in tutto il mondo.
+RSA                             Un algoritmo di crittografia asimmetrica ampiamente utilizzato nelle aree della crittografia a chiave pubblica e dell'e-commerce.
+CRC                             Cyclic Redundancy Check è una funzione hash che genera un breve codice di verifica di lunghezza fissa per qualsiasi pacchetto di dati di rete o file. Viene utilizzato principalmente per rilevare eventuali errori durante la trasmissione dei dati o dopo il salvataggio dei dati.
+=============================== ==========================================================
 
 Processo
 -------
