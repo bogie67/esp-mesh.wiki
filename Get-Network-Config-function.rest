@@ -32,7 +32,7 @@ La funzione seguente accetta i seguenti argomenti:
             .company_id = MCOMMON_ESPRESSIF_ID, /**< Espressif Incorporated [Company Identifiers] (https://www.bluetooth.com/specifications/assigned-numbers/company-identifiers) */
         };
 
-La funzione dopo aver controllato la presenza dei suddetti parametri ed aver dichiarato e parzialmente inizializzato la struct *blufi_config*, invoca una funzione che si occupa di inizializzare degli *slave* in grado di ottenere la configurazione di rete da un *master*; per far ciò la funzione, dopo aver abilitato lo slave per il cambio di canale Wifi, esegue un task che si occupa di allocare lo spazio opportuno per i dati *espnow*, la *chiave*  *pubblica* e *privata*, etc..., crea la coda **g_mconfig_scan_queue**, genera le chiavi RSA, abilita il modo promiscuo associandogli una callback in ricezione, ed inizia a scansionare i dispositivi della mesh per trovare quello che ha a disposizione i parametri di configurazione della rete (ossia un master) scegliendolo tra quelli che hanno la migliore potenza del segnale.
+La funzione dopo aver controllato la presenza dei suddetti parametri ed aver dichiarato e parzialmente inizializzato la struct *blufi_config*, invoca una funzione che si occupa di inizializzare degli *slave* in grado di ottenere la configurazione di rete da un *master*; per far ciò la funzione, dopo aver abilitato lo slave per il cambio di canale Wifi, esegue un task che si occupa di allocare lo spazio opportuno per i dati *espnow*, la *chiave*  *pubblica* e *privata*, etc..., crea la coda **g_mconfig_scan_queue**, genera le chiavi RSA, abilita il modo promiscuo associandogli una callback in ricezione, ed inizia a scansionare i dispositivi della mesh per trovare quello che ha a disposizione i parametri di configurazione della rete (ossia un master) scegliendolo tra quelli che hanno la migliore potenza del segnale. E' importante notare che la callback in ricezione viene attivata solo da determinati pacchetti di rete, ossia quelli che hanno un determinato Information Element, e che vengono emessi dal master.
 
 .. code-block:: c
 
@@ -42,7 +42,8 @@ La funzione dopo aver controllato la presenza dei suddetti parametri ed aver dic
          */
         MDF_ERROR_ASSERT(mconfig_chain_slave_init());
 
-Una 
+Viene poi costruito il nome del dispositivo, concatenando al name_prefix gli ultimi due byte del MAC address e viene inizializzato lo stack bluetooth per comunicare con l'APP
+
 
 
 .. code-block:: c
@@ -58,11 +59,18 @@ Una
          */
         MDF_ERROR_ASSERT(mconfig_blufi_init(&blufi_config));
 
+
+e ci si mette in ascolto su una coda dedicata in attesa di ottenere le informazioni relative alla configurazione:
+
+.. code-block:: c
+
         /**
          * @brief Get Network configuration information from blufi or network configuration chain.
          *      When blufi or network configuration chain complete, will send configuration information to config_queue.
          */
         MDF_ERROR_ASSERT(mconfig_queue_read(&mconfig_data, portMAX_DELAY));
+
+Questa coda viene scritta sia dallo stack blufi che che dalla catena di configurazione (mchain) ma la prima occorrenza della coda viene necessariamente popolata dal blufi poichè l'app parla, via bluetooth con un solo dispositivo, quello che invia il segnale più potente al cellulare; tramite l'app si comunicano sia le credenziali del router, la configurazione della mesh, che la lista dei dispositivi (*whitelist*) che dovranno essere configurati in questo processo
 
         /**
          * @brief Deinitialize Bluetooth network configuration and Network configuration chain.
