@@ -6,10 +6,10 @@ Mconfig (Mesh Network Configuration) è una soluzione di configurazione di rete 
 Mconfig utilizza `ESP-Mesh App <https://github.com/EspressifApp/Esp32MeshForAndroid/raw/master/release/mesh.apk>`_ per la configurazione di rete. L'App utilizza algoritmi RSA per lo scambio di chiavi, 128-AES per la crittografia dei dati e CRC per la verifica e il monitoraggio degli errori di trasmissione.
 
 La funzione seguente accetta i seguenti argomenti:
-   - **\*init_config** che è un puntatore alla configurazione della mesh, inizializzato con una macro MWIFI_INIT_CONFIG_DEFAULT() che setta parametri tipo  *.max_layer*, *.beacon_interval_ms*, *.vote_percentage*, etc... a valori predefiniti (e ragionevoli)
-   - **\*ap_config** che è un puntatore alle informazioni del router al quale si connetterà il nodo *root*
-   - *\*tid** un intero utilizzato per distinguere prodotti diversi, dato che l'APP può visualizzare icone diverse in base a questo ordine
-   - **\*name_prefix** una stringa prefissa che identifica il nodo (tipo "MIO_ESP"), al quale verranno poi concatenati gli ultimi due byte del MAC address per definire il *blufi_config.name*, cioè il nome del dispositivo che apparirà nell'App 
+   - **\*init_config**: un puntatore alla configurazione della mesh, inizializzato con una macro MWIFI_INIT_CONFIG_DEFAULT() che setta parametri tipo  *.max_layer*, *.beacon_interval_ms*, *.vote_percentage*, etc... a valori predefiniti (e ragionevoli)
+   - **\*ap_config**: un puntatore alle informazioni del router al quale si connetterà il nodo *root*
+   - **tid**: un intero utilizzato per distinguere prodotti diversi, dato che l'APP può visualizzare icone diverse in base a questo ordine
+   - **\*name_prefix**: una stringa prefissa che identifica il nodo (tipo "MIO_ESP"), al quale verranno poi concatenati gli ultimi due byte del MAC address per definire il *blufi_config.name*, cioè il nome del dispositivo che apparirà nell'App 
     
 
 .. code-block:: c
@@ -32,6 +32,7 @@ La funzione seguente accetta i seguenti argomenti:
             .company_id = MCOMMON_ESPRESSIF_ID, /**< Espressif Incorporated [Company Identifiers] (https://www.bluetooth.com/specifications/assigned-numbers/company-identifiers) */
         };
 
+La funzione dopo aver controllato la presenza dei suddetti parametri ed aver dichiarato e parzialmente inizializzato la struct *blufi_config*, esegue la prima chiamata a funzione interessante che si occupa di  
 
 .. code-block:: c
 
