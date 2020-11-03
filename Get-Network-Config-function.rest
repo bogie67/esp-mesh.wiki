@@ -41,7 +41,8 @@ La funzione dopo aver controllato la presenza dei suddetti parametri ed aver dic
 
 
         /**
-         * @brief Network configuration chain slave initialization for obtaining network configuration information from master.
+         * @brief Network configuration chain slave initialization for obtaining
+         *        network configuration information from master.
          */
         MDF_ERROR_ASSERT(mconfig_chain_slave_init());
 
@@ -95,8 +96,8 @@ diventa un master per i rimanenti dispositivi
 .. code-block:: c
 
         /**
-         * @brief Switch to network configuration chain master mode to configure the network for other devices(slave), 
-         * according to the white list.
+         * @brief Switch to network configuration chain master mode to configure the 
+         * network for other devices(slave), according to the white list.
          */
         if (mconfig_data->whitelist_size > 0) {
             for (int i = 0; i < mconfig_data->whitelist_size / sizeof(mconfig_whitelist_t); ++i) {
