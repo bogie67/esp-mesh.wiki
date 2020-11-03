@@ -6,6 +6,7 @@ Mconfig (Mesh Network Configuration) è una soluzione di configurazione di rete 
 Mconfig utilizza `ESP-Mesh App <https://github.com/EspressifApp/Esp32MeshForAndroid/raw/master/release/mesh.apk>`_ per la configurazione di rete. L'App utilizza algoritmi RSA per lo scambio di chiavi, 128-AES per la crittografia dei dati e CRC per la verifica e il monitoraggio degli errori di trasmissione.
 
 La funzione seguente
+
 .. code-block:: c
 
     mdf_err_t get_network_config(const char *name, mwifi_config_t *mwifi_config, char custom_data[32])
