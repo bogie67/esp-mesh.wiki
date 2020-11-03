@@ -32,7 +32,7 @@ La funzione seguente accetta i seguenti argomenti:
             .company_id = MCOMMON_ESPRESSIF_ID, /**< Espressif Incorporated [Company Identifiers] (https://www.bluetooth.com/specifications/assigned-numbers/company-identifiers) */
         };
 
-La funzione dopo aver controllato la presenza dei suddetti parametri ed aver dichiarato e parzialmente inizializzato la struct *blufi_config*, esegue la prima chiamata a funzione interessante che si occupa di  
+La funzione dopo aver controllato la presenza dei suddetti parametri ed aver dichiarato e parzialmente inizializzato la struct *blufi_config*, invoca una funzione che si occupa di inizializzare degli *slave* in grado di ottenere la configurazione di rete da un *master*; per far ciò la funzione, dopo aver abilitato lo slave per il cambio di canale Wifi, esegue un task che si occupa di allocare lo spazio opportuno per i dati *espnow*, la *chiave*  *pubblica* e *privata*, etc..., crea la coda **g_mconfig_scan_queue**, genera le chiavi RSA, abilita il modo promiscuo associandogli una callback in ricezione, ed inizia a scansionare i dispositivi della mesh per trovare quello che ha a disposizione i parametri di configurazione della rete (ossia un master) scegliendolo tra quelli che hanno la migliore potenza del segnale.
 
 .. code-block:: c
 
