@@ -318,9 +318,9 @@ Scambio di chiavi
 
 Comunicazione dei dati
 ^^^^^^^^^^^^^^^^^^^^^^
-1. The master encrypts the network configuration information as well as the whitelist using the AES key and sends it to the slave through ESP-NOW.
-2. The slave uses its AES key to decrypt the received data and completes network configuration. Then it stop functioning as a slave and becomes a master.
+1. Il master crittografa le informazioni di configurazione della rete e la whitelist utilizzando la chiave AES e le invia allo slave tramite ESP-NOW.
+2. Lo slave utilizza la sua chiave AES per decrittografare i dati ricevuti e completa la configurazione di rete. Quindi smette di funzionare come schiavo e diventa un padrone.
 
 .. Note::
 
-     As ESP-NOW implements data encryption on the data link layer. For this, the communicating devices must use an identical key, which should be written in flash or directly downloaded into firmware.
+      Poiché ESP-NOW implementa la crittografia dei dati sul livello di collegamento dati. Per questo, i dispositivi comunicanti devono utilizzare una chiave identica, che deve essere scritta in flash o scaricata direttamente nel firmware.
