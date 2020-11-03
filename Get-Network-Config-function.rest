@@ -6,13 +6,13 @@ Mconfig (Mesh Network Configuration) è una soluzione di configurazione di rete 
 Mconfig utilizza `ESP-Mesh App <https://github.com/EspressifApp/Esp32MeshForAndroid/raw/master/release/mesh.apk>`_ per la configurazione di rete. L'App utilizza algoritmi RSA per lo scambio di chiavi, 128-AES per la crittografia dei dati e CRC per la verifica e il monitoraggio degli errori di trasmissione.
 
 La funzione seguente accetta i seguenti argomenti:
- - **\*init_config** che è un puntatore alla configurazione della mesh, inizializzato con una macro MWIFI_INIT_CONFIG_DEFAULT() che setta parametri tipo  *.max_layer*, *.beacon_interval_ms*, *.vote_percentage*, etc... a valori predefiniti (e ragionevoli)
- - **\*ap_config** che è un puntatore alla
+   - **\*init_config** che è un puntatore alla configurazione della mesh, inizializzato con una macro MWIFI_INIT_CONFIG_DEFAULT() che setta parametri tipo  *.max_layer*, *.beacon_interval_ms*, *.vote_percentage*, etc... a valori predefiniti (e ragionevoli)
+   - **\*ap_config** che è un puntatore alle informazioni del router al quale si connetterà il nodo *root*
+   - **\*name_prefix** una prefisso che identifica il nodo (tipo "MIO_ESP"), al quale verranno poi concatenati gli ultimi due byte del MAC address per definire il *blufi_config.name*, cioè il nome del dispositivo che apparirà nell'App 
     
 
- driver WiFi e 
+.. code-block:: c
 
-.. code-block:: 
     /**
      * @brief   1.Get Mwifi initialization configuration information and Mwifi AP configuration information
      *      through the blufi or network configuration chain.
