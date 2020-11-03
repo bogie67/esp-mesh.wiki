@@ -3,7 +3,7 @@ Mconfig
 
 In questa sezione si analizzerà in dettaglio quanto eseguito dalla funzione **get_network_config** che esegue la lettura delle informazioni di configurazione dall'App `ESP-Mesh <https://github.com/EspressifApp/Esp32MeshForAndroid/raw/master/release/mesh.apk>`_  tramite il protocollo Mconfig-BluFi e le propaga tramite il protocollo Mconfig-Chain.
 
-Iniziamo con la dichiarazione della funzione che accetta i seguenti argomenti:
+Iniziamo con la dichiarazione della funzione che accetta i seguenti argomenti: 
    - **\*init_config**: un puntatore alla configurazione della mesh, inizializzato con una macro MWIFI_INIT_CONFIG_DEFAULT() che setta parametri tipo  *.max_layer*, *.beacon_interval_ms*, *.vote_percentage*, etc... a valori predefiniti (e ragionevoli)
    - **\*ap_config**: un puntatore alle informazioni del router al quale si connetterà il nodo *root*
    - **tid**: un intero utilizzato per distinguere prodotti diversi, dato che l'APP può visualizzare icone diverse in base a questo ordine
@@ -59,6 +59,7 @@ Viene poi costruito il nome del dispositivo, concatenando al name_prefix gli ult
 
 
 e ci si mette in ascolto su una coda dedicata in attesa di ottenere le informazioni relative alla configurazione
+
 .. code-block:: c
 
         /**
