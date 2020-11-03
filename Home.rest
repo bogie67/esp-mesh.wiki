@@ -49,7 +49,7 @@ Di seguito è possibile trovare la descrizione dettagliata del processo riportat
      c. Formazione dei livelli rimanenti: i dispositivi *C* e *D* si connettono al dispositivo *B*, formando il terzo livello e così via. In questo caso, il dispositivo *B* funziona come un nodo padre intermedio per i suoi nodi foglia: dispositivi *C* e *D*.
 
 4. Add a new device
-     a. L'app ascolta i pacchetti pubblicitari Bluetooth in arrivo dai dispositivi aggiunti. Ad un certo punto viene visualizzato un messaggio che chiede all'utente se è necessario aggiungere dispositivi *E* e *F*. Se si sceglie di aggiungere il dispositivo *F*, l'app invia il comando al nodo radice per aggiungere il dispositivo *F*.
+     a. L'app ascolta i pacchetti Bluetooth di advertising in arrivo dai dispositivi aggiunti. Ad un certo punto viene visualizzato un messaggio che chiede all'utente se è necessario aggiungere dispositivi *E* e *F*. Se si sceglie di aggiungere il dispositivo *F*, l'app invia il comando al nodo radice per aggiungere il dispositivo *F*.
      b. Il dispositivo *A*, il nodo radice, riceve il comando e lo inoltra ad altri dispositivi nella rete ESP-WIFI-MESH. Quando i dispositivi *B*, *C* e *D* ricevono questo comando per aggiungere il dispositivo *F*, Mconfig-Chain viene attivato.
      c. Il dispositivo *F* invia una richiesta di configurazione di rete al dispositivo *C*, quello con il segnale più forte.
      d. Il dispositivo *C* invia le informazioni sulla configurazione di rete al dispositivo *F* tramite Wi-Fi.
@@ -110,7 +110,7 @@ Il processo di configurazione della rete si compone di quattro fasi:
 Rilevamento del dispositivo
 ^^^^^^^^^^^^^^^^
 
-I dispositivi inviano periodicamente pacchetti pubblicitari Bluetooth tramite BLE, mentre l'app ascolta i pacchetti e controlla i dispositivi in base alla potenza del segnale. Quindi l'app genera una whitelist per evitare di aggiungere dispositivi sbagliati alla sua rete in un secondo momento. Il processo è mostrato di seguito.
+I dispositivi inviano periodicamente pacchetti Bluetooth di advertising tramite BLE, mentre l'app ascolta i pacchetti e controlla i dispositivi in base alla potenza del segnale. Quindi l'app genera una whitelist per evitare di aggiungere dispositivi sbagliati alla sua rete in un secondo momento. Il processo è mostrato di seguito.
 
 
 .. figure:: https://raw.githubusercontent.com/espressif/esp-mdf/master/docs/_static/Mconfig/Mconfig_device_discovery_en.jpg
@@ -118,7 +118,7 @@ I dispositivi inviano periodicamente pacchetti pubblicitari Bluetooth tramite BL
     :alt: Mconfig_device_discovery
     :figclass: align-center
 
-Esistono due tipi di pacchetti pubblicitari Bluetooth:
+Esistono due tipi di pacchetti Bluetooth di advertising:
 
 - Advertising Data: memorizzano i dati personalizzati di un prodotto specifico
      - La lunghezza massima è 31 byte.
@@ -305,7 +305,7 @@ Type        0X0F
     - Un master imposta un periodo di finestra, durante il quale può essere accettata solo la richiesta di uno slave.
     - L'identificazione della configurazione di rete concatenata viene inviata tramite frame beacon Wi-Fi. Quindi, se un dispositivo ha solo la modalità STA, non può diventare un master.
 
-2. Uno slave abilita uno sniffer Wi-Fi per trovare l'identificazione della configurazione di rete concatenata. Uno sniffer continua a cambiare canale, ad annusare i pacchetti pubblicitari Wi-Fi. Non appena lo sniffer trova i master, interrompe il cambio di canale e invia la richiesta di configurazione di rete al master con il segnale più forte.
+2. Uno slave abilita uno sniffer Wi-Fi per trovare l'identificazione della configurazione di rete concatenata. Uno sniffer continua a cambiare canale, ad annusare i pacchetti Wi-Fi di advertising. Non appena lo sniffer trova i master, interrompe il cambio di canale e invia la richiesta di configurazione di rete al master con il segnale più forte.
     - Gli slave devono cambiare canale quando intercettano pacchetti di annunci Wi-Fi, ma la funzione ESP-WIFI-MESH della rete che si forma automaticamente non consente il cambio di canale. Ogni volta che uno slave passa a un altro canale, la funzione torna automaticamente al canale originale. Pertanto, prima di utilizzare lo sniffer slave, la funzione di auto-formazione della rete in ESP-WIFI-MESH dovrebbe essere disabilitata.
 
 Scambio di chiavi
