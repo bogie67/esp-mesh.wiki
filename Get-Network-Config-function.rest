@@ -26,9 +26,13 @@ Iniziamo con la dichiarazione della funzione che accetta i seguenti argomenti:
 
         mconfig_data_t *mconfig_data        = NULL;
         mconfig_blufi_config_t blufi_config = {
-            .tid = tid, /**< Type of device. Used to distinguish different products,
-                        APP can display different icons according to this tid. */
-            .company_id = MCOMMON_ESPRESSIF_ID, /**< Espressif Incorporated [Company Identifiers] (https://www.bluetooth.com/specifications/assigned-numbers/company-identifiers) */
+            /**< Type of device. Used to distinguish different products,
+                 APP can display different icons according to this tid. */
+            .tid = tid,
+            /**< Espressif Incorporated [Company Identifiers]
+                 (https://www.bluetooth.com/specifications/assigned-numbers/company-identifiers) */
+            .company_id = MCOMMON_ESPRESSIF_ID,
+          
         };
 
 La funzione dopo aver controllato la presenza dei suddetti parametri ed aver dichiarato e parzialmente inizializzato la struct *blufi_config*, invoca una funzione che si occupa di inizializzare degli *slave* in grado di ottenere la configurazione di rete da un *master*; per far ciò la funzione, dopo aver abilitato lo slave per il cambio di canale Wifi, esegue un task che si occupa di allocare lo spazio opportuno per i dati *espnow*, la *chiave*  *pubblica* e *privata*, etc..., crea la coda **g_mconfig_scan_queue**, genera le chiavi RSA, abilita il modo promiscuo associandogli una callback in ricezione, ed inizia a scansionare i dispositivi della mesh per trovare quello che ha a disposizione i parametri di configurazione della rete (ossia un master) scegliendolo tra quelli che hanno la migliore potenza del segnale. E' importante notare che la callback in ricezione viene attivata solo da determinati pacchetti di rete, ossia quelli che hanno un determinato Information Element, e che vengono emessi dal master.
