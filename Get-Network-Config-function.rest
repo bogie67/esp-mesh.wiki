@@ -8,7 +8,8 @@ Mconfig utilizza `ESP-Mesh App <https://github.com/EspressifApp/Esp32MeshForAndr
 La funzione seguente accetta i seguenti argomenti:
    - **\*init_config** che è un puntatore alla configurazione della mesh, inizializzato con una macro MWIFI_INIT_CONFIG_DEFAULT() che setta parametri tipo  *.max_layer*, *.beacon_interval_ms*, *.vote_percentage*, etc... a valori predefiniti (e ragionevoli)
    - **\*ap_config** che è un puntatore alle informazioni del router al quale si connetterà il nodo *root*
-   - **\*name_prefix** una prefisso che identifica il nodo (tipo "MIO_ESP"), al quale verranno poi concatenati gli ultimi due byte del MAC address per definire il *blufi_config.name*, cioè il nome del dispositivo che apparirà nell'App 
+   - *\*tid** un intero utilizzato per distinguere prodotti diversi, dato che l'APP può visualizzare icone diverse in base a questo ordine
+   - **\*name_prefix** una stringa prefissa che identifica il nodo (tipo "MIO_ESP"), al quale verranno poi concatenati gli ultimi due byte del MAC address per definire il *blufi_config.name*, cioè il nome del dispositivo che apparirà nell'App 
     
 
 .. code-block:: c
@@ -31,10 +32,20 @@ La funzione seguente accetta i seguenti argomenti:
             .company_id = MCOMMON_ESPRESSIF_ID, /**< Espressif Incorporated [Company Identifiers] (https://www.bluetooth.com/specifications/assigned-numbers/company-identifiers) */
         };
 
+
+.. code-block:: c
+
+
         /**
          * @brief Network configuration chain slave initialization for obtaining network configuration information from master.
          */
         MDF_ERROR_ASSERT(mconfig_chain_slave_init());
+
+Una 
+
+
+.. code-block:: c
+
 
         uint8_t sta_mac[6] = {0};
         MDF_ERROR_ASSERT(esp_wifi_get_mac(ESP_IF_WIFI_STA, sta_mac));
