@@ -7,7 +7,7 @@ Mconfig utilizza l'App `ESP-Mesh <https://github.com/EspressifApp/Esp32MeshForAn
 
 
 Terminologia
------------
+------------
 
 =============================== ==========================================================
 Terminologia                    Descrizione
@@ -21,7 +21,7 @@ CRC                             Cyclic Redundancy Check è una funzione hash che
 =============================== ==========================================================
 
 Processo
--------
+--------
 
 .. figure:: https://raw.githubusercontent.com/espressif/esp-mdf/master/docs/_static/Mconfig/Mconfig_process_en.jpg
     :align: center
@@ -30,14 +30,14 @@ Processo
 
 Di seguito è possibile trovare la descrizione dettagliata del processo riportata nella figura.
 
-1. :ref:`Mconfig-BluFi`: L'app implementa la configurazione di rete per un singolo dispositivo tramite Bluetooth.
+1. **Mconfig-BluFi**: L'app implementa la configurazione di rete per un singolo dispositivo tramite Bluetooth.
     a. L'app esegue la scansione del pacchetto Bluetooth di ciascun dispositivo e genera una whitelist, che, ad esempio, include Dispositivi *A*, *B*, *C* e *D*. Poiché il segnale del dispositivo *A* è il più forte, l'app stabilisce la connessione e invia a questo dispositivo le informazioni di configurazione e la whitelist.
     b. Il dispositivo *A* utilizza le informazioni di configurazione per connettersi al punto di accesso (AP), in questo caso il router.
     c. Il dispositivo *A* controlla se le informazioni di configurazione sono corrette, in base allo stato restituito dall'AP.
     d. Il dispositivo *A* restituisce lo stato della configurazione di rete all'app e fa quanto segue:
         - Nel caso in cui le informazioni di configurazione siano corrette: Il dispositivo *A* richiede ad altri dispositivi di richiedere le informazioni di configurazione di rete tramite un frame beacon Wi-Fi.
         - Nel caso in cui le informazioni di configurazione non siano corrette: il dispositivo *A* restituisce possibili motivi di errore all'App e torna al suo stato al passaggio *a*.
-2. :ref:`Mconfig-Chain`: Il master, un singolo dispositivo configurato, trasferisce le informazioni di configurazione della rete ai suoi slave tramite Wi-Fi. Gli slave nella whitelist diventano master secondari e trovano nuovi dispositivi per trasformarli nei propri slave. Il processo si propaga a ondate finché tutti i dispositivi disponibili non sono stati coperti.
+2. **Mconfig-Chain**: Il master, un singolo dispositivo configurato, trasferisce le informazioni di configurazione della rete ai suoi slave tramite Wi-Fi. Gli slave nella whitelist diventano master secondari e trovano nuovi dispositivi per trasformarli nei propri slave. Il processo si propaga a ondate finché tutti i dispositivi disponibili non sono stati coperti.
      a. Il dispositivo *A*, in qualità di master, invia notifiche ai suoi slave: dispositivi *B* e *E*. Dopo aver ricevuto le notifiche, entrambi i dispositivi restituiscono richieste di informazioni sulla configurazione di rete.
      b. Il dispositivo *A* controlla i dispositivi richiedenti rispetto alla whitelist:
          - Se il dispositivo *B* è nell'elenco, riceverà le informazioni sulla configurazione di rete dal dispositivo *A*.
@@ -83,7 +83,7 @@ Se desideri personalizzare la configurazione di rete, assicurati di:
 .. _Mconfig-BluFi:
 
 Mconfig-BluFi
---------------
+-------------
 
 Mconfig-BluFi è un protocollo di configurazione di rete, che espande le funzionalità di BluFi, un protocollo di configurazione di rete Bluetooth definito da Espressif. Le funzionalità aggiuntive includono la pubblicità delle definizioni dei pacchetti, la crittografia RSA e l'autenticazione dell'ID.
 
@@ -109,7 +109,7 @@ Il processo di configurazione della rete si compone di quattro fasi:
 
 
 Rilevamento del dispositivo
-^^^^^^^^^^^^^^^^
+^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 I dispositivi inviano periodicamente pacchetti Bluetooth di advertising tramite BLE, mentre l'app ascolta i pacchetti e controlla i dispositivi in base alla potenza del segnale. Quindi l'app genera una whitelist per evitare di aggiungere dispositivi sbagliati alla sua rete in un secondo momento. Il processo è mostrato di seguito.
 
@@ -143,7 +143,7 @@ tid         2 bytes    Tipo di dispositivo
 
 
 Scambio di chiavi
-^^^^^^^^^^^^
+^^^^^^^^^^^^^^^^^
 
 1. L'app si connette e invia la richiesta di configurazione di rete tramite BLE al dispositivo *A*, che mostra il segnale più forte.
 2. Il dispositivo *A* riceve la richiesta e restituisce la sua chiave RSA pubblica all'app.
@@ -152,7 +152,7 @@ Scambio di chiavi
 5. Il dispositivo *A * decrittografa i dati ricevuti con la sua chiave RSA privata per ottenere la chiave a 128 bit, che viene quindi crittografata con AES per proteggere la trasmissione dei dati tra l'app e il dispositivo * A*.
 
 Comunicazione dei dati
-^^^^^^^^^^^^^^^^^^
+^^^^^^^^^^^^^^^^^^^^^^
 
 L'app inserisce le informazioni sulla configurazione di rete e la whitelist in un pacchetto di dati, quindi le trasferisce come dati personalizzati BluFi.
 
@@ -247,7 +247,7 @@ Il pacchetto di dati è codificato in un formato TLV (Type-length-value o Tag-le
 
 
 Verifica della configurazione di rete
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 Quando un dispositivo riceve le informazioni sulla configurazione di rete dall'AP, si connette all'AP per verificare se le informazioni sono corrette. Quindi un dispositivo restituisce lo stato della connessione e il risultato della verifica all'App, nel seguente formato:
 
@@ -293,6 +293,7 @@ Device Discovery
 
 1. Un master aggiunge un'identificazione della configurazione di rete concatenata al fornitore IE di frame beacon Wi-Fi e attende la richiesta da uno slave per la configurazione di rete.
      - Di seguito è riportato un esempio di identificazione del fornitore IE:
+
 =========== ================
 Type        Data
 =========== ================
@@ -310,7 +311,7 @@ Type        0X0F
     - Gli slave devono cambiare canale quando intercettano pacchetti di annunci Wi-Fi, ma la funzione ESP-WIFI-MESH della rete che si forma automaticamente non consente il cambio di canale. Ogni volta che uno slave passa a un altro canale, la funzione torna automaticamente al canale originale. Pertanto, prima di utilizzare lo sniffer slave, la funzione di auto-formazione della rete in ESP-WIFI-MESH dovrebbe essere disabilitata.
 
 Scambio di chiavi
-^^^^^^^^^^^^
+^^^^^^^^^^^^^^^^^
 
 1. Un master riceve la richiesta di configurazione di rete da uno slave e controlla se uno slave è nella whitelist. Per verificare l'ID del dispositivo, è necessario abilitare l'autenticazione dell'ID. Richiede l'implementazione di algoritmi MD5 per la chiave pubblica RSA ricevuta e il controllo della sua validità rispetto alla whitelist.
 2. Un master rimuove l'identificazione IE del fornitore della configurazione di rete concatenata dal frame del beacon Wi-Fi.
